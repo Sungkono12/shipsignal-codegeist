@@ -1,0 +1,102 @@
+# ShipSignal — deploy + install ke situs dev Atlassian via GitHub Actions.
+#
+# Cara pakai (sekali saja):
+#   1. Repo GitHub (sungkono12) > Settings > Secrets and variables > Actions
+#      > New repository secret
+#        Name : FORGE_API_TOKEN
+#        Value: API token Atlassian akun Raman Ag (agentraman21@gmail.com)
+#      Token klasik ("Create API token", TANPA scopes) dicoba dulu karena
+#      form-nya satu halaman; token scoped Forge juga diterima workflow ini.
+#   2. Tab Actions > "Deploy ShipSignal to Forge" > Run workflow.
+#   Setelah itu agent bisa memicu ulang workflow ini kapan pun tanpa token
+#   pernah terlihat di chat / log (GitHub men-mask secret).
+#
+# Dasar resmi: Atlassian "Set up continuous delivery for Forge apps"
+# (developer.atlassian.com/platform/forge/set-up-cicd/) — FORGE_EMAIL +
+# FORGE_API_TOKEN sebagai secret CI, pin major version CLI, forge deploy
+# + forge install --non-interactive. Node 24 sesuai syarat Forge CLI 16
+# (Node 22.23.4+ / 24.22.1+).
+
+name: Deploy ShipSignal to Forge
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "Forge environment"
+        type: choice
+        options:
+          - development
+          - production
+        default: development
+
+permissions:
+  contents: write # untuk commit balik app id hasil `forge register`
+
+concurrency:
+  group: forge-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      FORGE_EMAIL: agentraman21@gmail.com
+      FORGE_API_TOKEN: ${{ secrets.FORGE_API_TOKEN }}
+      FORGE_ENV: ${{ inputs.environment }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+
+      - name: Install dependencies + unit tests
+        run: |
+          npm ci
+          npm test
+
+      - name: Install Forge CLI (pin major 16)
+        run: npm install --global @forge/cli@16
+
+      - name: Cek token (gagal cepat kalau token ditolak)
+        run: |
+          forge settings set usage-analytics false --non-interactive
+          forge whoami --non-interactive
+
+      - name: Register app (hanya kalau manifest masih placeholder)
+        run: |
+          if grep -q "REPLACE-WITH-APP-ID" manifest.yml; then
+            forge register --non-interactive --accept-terms shipsignal || \
+              forge register --non-interactive --accept-terms --personal shipsignal
+          else
+            echo "App id sudah ada di manifest, register dilewati."
+          fi
+
+      - name: Simpan app id ke repo (kalau baru ter-register)
+        run: |
+          if ! git diff --quiet manifest.yml; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add manifest.yml
+            git commit -m "Register ShipSignal Forge app id"
+            git push
+          fi
+
+      - name: Lint
+        run: forge lint --non-interactive
+
+      - name: Deploy
+        run: forge deploy --non-interactive --environment "$FORGE_ENV"
+
+      - name: Install / upgrade di situs dev
+        run: |
+          forge install --non-interactive --confirm-scopes \
+            --site shipsignal-codegeist.atlassian.net \
+            --product jira \
+            --environment "$FORGE_ENV" \
+          || forge install --upgrade --non-interactive --confirm-scopes \
+            --site shipsignal-codegeist.atlassian.net \
+            --product jira \
+            --environment "$FORGE_ENV"
