@@ -81,6 +81,8 @@ export function scoreIssue(issue, now = Date.now()) {
     const staleDays = Math.floor((now - new Date(issue.updated).getTime()) / DAY);
     if (staleDays >= 14 && issue.statusCategory !== 'done')
       add(-15, `Stale: untouched for ${staleDays} days`, 'Ping the owner or close it honestly');
+    else if (staleDays >= 7 && issue.statusCategory !== 'done')
+      add(-8, `Going stale: untouched for ${staleDays} days`, 'Nudge the owner before this goes quiet');
     else if (staleDays <= 2) add(4, 'Actively moving (updated in last 2 days)');
   }
   if (issue.commentCount === 0 && issue.description.length < 200)

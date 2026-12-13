@@ -13,7 +13,7 @@ Dates relative to recording day (call it D). Assignee = Raman Ag unless noted.
 |---|---------|-------|------------------|
 | 1 | `Ready: checkout copy fix` | Assignee set, priority High, due D+7, description >400 chars (problem, scope, acceptance criteria), label `frontend`, estimate 3, 2 comments, updated today | **Ready to ship** (≈100) |
 | 2 | `Blocked: payment retry logic` | Assignee set, priority High, due D+5, good description, estimate 5, label `backend`, **blocked by #6** (issue link "is blocked by") | **Not ready / risky** — top risk names the blocker |
-| 3 | `Stale: legacy report export` | Assignee set, due D+10, decent description, **not updated for ≥14 days** (create early, or edit then leave; if seeding same-day, note staleness needs real elapsed time — seed this one first, days before recording) | Stale signal −15 visible |
+| 3 | `Stale: legacy report export` | Assignee set, due D+10, decent description, **seeded first and left untouched** (≥7 days before recording shows "Going stale" −8; ≥14 days shows full "Stale" −15 — with a 23 Dec deadline, seed by 15 Dec so the 7-day tier is real on camera) | Staleness signal visible (−8 at 7+ days, −15 at 14+) |
 | 4 | `Ownerless: onboarding email revamp` | **No assignee**, no priority, thin/no description, no due date, no estimate, no labels | **Do not commit**, low confidence |
 | 5 | `Overdue: pricing page A/B test` | Assignee set, **due D−3**, good description, estimate 2, label `growth` | Overdue signal −20, action "Renegotiate the date or cut scope now" |
 | 6 | `Blocker: payments API credentials` | Status To Do, assignee set, due D+2 | The open blocker for #2; resolving it live lifts #2 |
@@ -69,7 +69,7 @@ description, set priority; reopen panel)**
 ## Recording checklist
 
 - [ ] ShipSignal deployed + installed on shipsignal-codegeist.atlassian.net
-- [ ] Seed tickets #1–#7 created; #3 seeded ≥14 days before recording
+- [ ] Seed tickets #1–#7 created; #3 seeded ≥7 days before recording (by 15 Dec for a 22 Dec recording)
       (or accept no stale signal and skip that line)
 - [ ] Verify each expected verdict on screen before recording
 - [ ] 1080p screen capture, browser zoom ~110%, notifications off

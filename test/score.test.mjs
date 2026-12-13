@@ -50,6 +50,11 @@ const staleScored = scoreIssue(normalizeIssue(stale), now);
 assert.ok(staleScored.signals.some((s) => s.label.includes('Stale')));
 assert.equal(staleScored.confidence, 'high');
 
+const goingStale = structuredClone(base);
+goingStale.fields.updated = '2026-12-12T00:00:00Z'; // 8 days before `now`
+const goingStaleScored = scoreIssue(normalizeIssue(goingStale), now);
+assert.ok(goingStaleScored.signals.some((s) => s.label.includes('Going stale') && s.points === -8));
+
 const thin = { key: 'DEMO-2', fields: { summary: 'x', status: { name: 'To Do', statusCategory: { key: 'new' } } } };
 const thinScored = scoreIssue(normalizeIssue(thin), now);
 assert.equal(thinScored.confidence, 'low');
