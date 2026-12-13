@@ -1,0 +1,36 @@
+modules:
+  jira:issuePanel:
+    - key: shipsignal-panel
+      resource: issue-panel
+      resolver:
+        function: resolver
+      render: native
+      title: ShipSignal
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  jira:projectPage:
+    - key: shipsignal-project
+      resource: project-page
+      resolver:
+        function: resolver
+      render: native
+      title: ShipSignal
+  function:
+    - key: resolver
+      handler: index.handler
+resources:
+  - key: issue-panel
+    path: src/frontend/index.jsx
+  - key: project-page
+    path: src/frontend/project.jsx
+permissions:
+  scopes:
+    - read:jira-work
+    - read:jira-user
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  # Replace with the app id printed by `forge create` / `forge register`
+  # after logging in with the Atlassian developer account.
+  id: ari:cloud:ecosystem::app/REPLACE-WITH-APP-ID
