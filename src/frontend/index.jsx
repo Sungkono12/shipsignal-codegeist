@@ -19,6 +19,9 @@ const App = () => {
         <Lozenge appearance={BAND_APPEARANCE[data.verdict.band]}>{data.verdict.label}</Lozenge>
       </Inline>
       <Text>{data.verdict.line}</Text>
+      <Text>Confidence: {data.confidence}{data.owner ? ` · Owner: ${data.owner}` : ' · No owner'}{data.dueDate ? ` · Due: ${data.dueDate}` : ''}</Text>
+      {data.topRisk && <Text>Top risk: {data.topRisk}</Text>}
+      {data.topStrength && <Text>Strongest signal: {data.topStrength}</Text>}
       {data.nextActions.length > 0 && (
         <Stack space="space.050">
           <Heading size="xsmall">Do this next</Heading>

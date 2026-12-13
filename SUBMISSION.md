@@ -7,8 +7,8 @@
   Marketplace listing is a stretch goal)
 
 ## Still needed before submit
-1. Atlassian developer account (free) + cloud developer site with Jira
-2. `forge login` → `forge register` (real app id) → `forge deploy` → `forge install`
+1. ~~Atlassian account + dev site~~ DONE: Raman Ag, https://shipsignal-codegeist.atlassian.net
+2. API token via secure entry -> agent runs lint/register/deploy/install (see DEPLOY.md)
 3. Seed demo project with varied tickets (ready / blocked / stale / orphan)
 4. Installation link for judges (Forge "start sharing your app")
 5. Public YouTube demo video < 5 min (script: show a critical ticket,

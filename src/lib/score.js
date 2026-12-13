@@ -102,7 +102,21 @@ export function scoreIssue(issue, now = Date.now()) {
             : { band: 'critical', label: 'Do not commit', line: 'This ticket cannot be planned around yet.' };
 
   const actions = signals.filter((s) => s.action).sort((a, b) => a.points - b.points).map((s) => s.action);
-  return { key: issue.key, summary: issue.summary, score, verdict, signals, nextActions: actions.slice(0, 3) };
+  const negatives = signals.filter((s) => s.points < 0).sort((a, b) => a.points - b.points);
+  const positives = signals.filter((s) => s.points > 0).sort((a, b) => b.points - a.points);
+  // Confidence = how much of the picture we can actually see. A high score
+  // on thin data should not read as certainty.
+  const seen = [issue.assignee, issue.priority, issue.description.length >= 40, issue.dueDate, issue.storyPoints != null, issue.updated]
+    .filter(Boolean).length;
+  const confidence = seen >= 5 ? 'high' : seen >= 3 ? 'medium' : 'low';
+  return {
+    key: issue.key, summary: issue.summary, score, verdict, signals,
+    nextActions: actions.slice(0, 3),
+    topRisk: negatives[0]?.label || null,
+    topStrength: positives[0]?.label || null,
+    confidence,
+    owner: issue.assignee, dueDate: issue.dueDate, status: issue.status,
+  };
 }
 
 export function scoreProject(issues, now = Date.now()) {
@@ -112,5 +126,17 @@ export function scoreProject(issues, now = Date.now()) {
   const bands = { ready: 0, risky: 0, blocked: 0, critical: 0, done: 0 };
   for (const s of scored) bands[s.verdict.band]++;
   const attention = [...open].sort((a, b) => a.score - b.score).slice(0, 5);
-  return { averageScore: avg, total: scored.length, bands, attention };
+  const risks = {};
+  for (const s of open) if (s.topRisk) risks[s.topRisk] = (risks[s.topRisk] || 0) + 1;
+  const commonRisks = Object.entries(risks).sort((a, b) => b[1] - a[1]).slice(0, 3)
+    .map(([label, count]) => ({ label, count }));
+  const readyShare = open.length ? Math.round((bands.ready / open.length) * 100) : 100;
+  const headline = !open.length
+    ? 'No open work — nothing to decide.'
+    : bands.critical + bands.blocked > bands.ready
+      ? 'Most open work is not ready to commit to. Fix the attention list first.'
+      : readyShare >= 60
+        ? 'Most open work can move. Clear the few risky tickets.'
+        : 'Mixed picture: some work can move, the rest needs context.';
+  return { averageScore: avg, total: scored.length, open: open.length, bands, attention, commonRisks, readyShare, headline };
 }

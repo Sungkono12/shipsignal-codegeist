@@ -18,6 +18,13 @@ const App = () => {
         <Lozenge appearance="moved">Risky: {data.bands.risky}</Lozenge>
         <Lozenge appearance="removed">Not ready: {data.bands.blocked + data.bands.critical}</Lozenge>
       </Inline>
+      {data.headline && <Text>{data.headline}</Text>}
+      {data.commonRisks?.length > 0 && (
+        <Stack space="space.050">
+          <Heading size="medium">Most common risks</Heading>
+          {data.commonRisks.map((r, i) => <Text key={i}>{r.count}× {r.label}</Text>)}
+        </Stack>
+      )}
       <Heading size="medium">Needs attention first</Heading>
       {data.attention.map((s) => (
         <Stack key={s.key} space="space.050">

@@ -38,3 +38,26 @@ assert.equal(proj.total, 2);
 assert.equal(proj.attention[0].key, 'DEMO-1');
 
 console.log('All ShipSignal scoring tests passed:', { ready: ready.score, critical: bad.score, avg: proj.averageScore });
+
+// --- extended coverage ---
+const done = structuredClone(base);
+done.fields.status = { name: 'Done', statusCategory: { key: 'done' } };
+assert.equal(scoreIssue(normalizeIssue(done), now).verdict.band, 'done');
+
+const stale = structuredClone(base);
+stale.fields.updated = '2026-11-01T00:00:00Z';
+const staleScored = scoreIssue(normalizeIssue(stale), now);
+assert.ok(staleScored.signals.some((s) => s.label.includes('Stale')));
+assert.equal(staleScored.confidence, 'high');
+
+const thin = { key: 'DEMO-2', fields: { summary: 'x', status: { name: 'To Do', statusCategory: { key: 'new' } } } };
+const thinScored = scoreIssue(normalizeIssue(thin), now);
+assert.equal(thinScored.confidence, 'low');
+assert.ok(thinScored.topRisk);
+assert.ok(thinScored.nextActions.length >= 1 && thinScored.nextActions.length <= 3);
+
+const proj2 = scoreProject([base, orphan, thin], now);
+assert.equal(proj2.open, 3);
+assert.ok(proj2.headline.length > 0);
+assert.ok(Array.isArray(proj2.commonRisks));
+console.log('Extended ShipSignal tests passed:', { stale: staleScored.score, thin: thinScored.score, headline: proj2.headline });
