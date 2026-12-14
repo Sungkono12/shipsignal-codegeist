@@ -1,6 +1,14 @@
-import Resolver from '@forge/resolver';
-import api, { route } from '@forge/api';
-import { normalizeIssue, scoreIssue, scoreProject } from '../lib/score.js';
+import ResolverModule from '@forge/resolver';
+import apiModule, { route } from '@forge/api';
+
+// @forge/resolver and @forge/api ship CommonJS with the real value on
+// `.default`. Depending on how the Forge bundler interops ESM/CJS, a plain
+// default import can yield the namespace object instead of the class/API
+// ("out_namespaceObject is not a constructor" live, 2026-12-14). Unwrap
+// defensively so both shapes work.
+const Resolver = ResolverModule.default ?? ResolverModule;
+const api = apiModule.default ?? apiModule;
+import { normalizeIssue, scoreIssue, scoreProject } from '../lib/score.mjs';
 
 const resolver = new Resolver();
 const FIELDS =

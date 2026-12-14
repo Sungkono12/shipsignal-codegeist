@@ -5,7 +5,7 @@
 // After seeding it fetches every ticket back and prints the ShipSignal
 // score/verdict computed by the same engine the Forge panel uses.
 
-import { normalizeIssue, scoreIssue, scoreProject } from '../src/lib/score.js';
+import { normalizeIssue, scoreIssue, scoreProject } from '../src/lib/score.mjs';
 
 const SITE = process.env.JIRA_SITE || 'shipsignal-codegeist.atlassian.net';
 const EMAIL = process.env.FORGE_EMAIL;

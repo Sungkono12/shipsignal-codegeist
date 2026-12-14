@@ -1,1 +1,16 @@
-{"dependencies":{"@forge/api":"^6.0.0","@forge/bridge":"^5.0.0","@forge/react":"^11.0.0","@forge/resolver":"^1.6.0","react":"^18.3.1"},"description":"ShipSignal — plain-language ship-readiness verdicts for Jira issues, built on Atlassian Forge for Codegeist 2026.","name":"shipsignal","private":true,"scripts":{"test":"node test/score.test.mjs"},"type":"module","version":"0.1.0"}
+{
+  "dependencies": {
+    "@forge/api": "^6.0.0",
+    "@forge/bridge": "^5.0.0",
+    "@forge/react": "^11.0.0",
+    "@forge/resolver": "^1.6.0",
+    "react": "^18.3.1"
+  },
+  "description": "ShipSignal — plain-language ship-readiness verdicts for Jira issues, built on Atlassian Forge for Codegeist 2026.",
+  "name": "shipsignal",
+  "private": true,
+  "scripts": {
+    "test": "node test/score.test.mjs"
+  },
+  "version": "0.1.0"
+}

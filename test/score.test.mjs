@@ -1,5 +1,5 @@
 import assert from 'node:assert';
-import { normalizeIssue, scoreIssue, scoreProject } from '../src/lib/score.js';
+import { normalizeIssue, scoreIssue, scoreProject } from '../src/lib/score.mjs';
 
 const now = new Date('2026-12-20T00:00:00Z').getTime();
 const base = {
