@@ -1,0 +1,31 @@
+# Seed proyek demo Jira (SHIP) + 7 tiket DEMO-SCRIPT.md lewat REST API,
+# memakai secret FORGE_API_TOKEN yang sama dengan workflow deploy.
+# Idempotent: aman dijalankan ulang. Log mencetak skor/verdict ShipSignal
+# untuk tiap tiket (engine yang sama dengan panel Forge) sebagai bukti.
+
+name: Seed ShipSignal demo Jira
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: seed-jira
+  cancel-in-progress: false
+
+jobs:
+  seed:
+    runs-on: ubuntu-latest
+    env:
+      FORGE_EMAIL: agentraman21@gmail.com
+      FORGE_API_TOKEN: ${{ secrets.FORGE_API_TOKEN }}
+      JIRA_SITE: shipsignal-codegeist.atlassian.net
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Seed + verifikasi skor
+        run: node scripts/seed-jira.mjs

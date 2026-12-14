@@ -20,7 +20,9 @@ resolver.define('getShipSignal', async ({ context }) => {
 
 resolver.define('getProjectSignal', async ({ context }) => {
   const projectKey = context.extension.project.key;
-  const jql = `project = ${projectKey} AND statusCategory != Done ORDER BY updated DESC`;
+  // Include Done issues so the project page can show the Shipped band;
+  // scoreProject already excludes them from the open-work average.
+  const jql = `project = ${projectKey} ORDER BY updated DESC`;
   const res = await api
     .asUser()
     .requestJira(route`/rest/api/3/search/jql?jql=${jql}&maxResults=50&fields=${FIELDS}`);
