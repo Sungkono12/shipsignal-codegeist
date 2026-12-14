@@ -111,10 +111,11 @@ export function scoreIssue(issue, now = Date.now()) {
   const seen = [issue.assignee, issue.priority, issue.description.length >= 40, issue.dueDate, issue.storyPoints != null, issue.updated]
     .filter(Boolean).length;
   const confidence = seen >= 5 ? 'high' : seen >= 3 ? 'medium' : 'low';
+  const isShipped = verdict.band === 'done';
   return {
     key: issue.key, summary: issue.summary, score, verdict, signals,
-    nextActions: actions.slice(0, 3),
-    topRisk: negatives[0]?.label || null,
+    nextActions: isShipped ? [] : actions.slice(0, 3),
+    topRisk: isShipped ? null : negatives[0]?.label || null,
     topStrength: positives[0]?.label || null,
     confidence,
     owner: issue.assignee, dueDate: issue.dueDate, status: issue.status,

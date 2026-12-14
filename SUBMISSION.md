@@ -160,10 +160,12 @@ Atlassian Forge · Forge UI Kit · Jira REST API · JavaScript · Node.js
       https://github.com/Sungkono12/shipsignal-codegeist
 - [x] Submission text finalised (this file), demo script + seed plan
       (DEMO-SCRIPT.md)
-- [ ] Deploy + install to dev site (blocked on usable Forge token — see
-      DEPLOY-OPTIONS.md; classic token in Secure Vault, GitHub Actions
-      workflow pushed, repo secret `FORGE_API_TOKEN` still to be added)
-- [ ] Seed demo tickets per DEMO-SCRIPT.md, verify panel + project page live
-- [ ] Installation link via Forge sharing → fill `{{INSTALLATION_LINK}}`
+- [x] Deploy + install to dev site (14 Dec 2026, GitHub Actions run
+      49187423766; production deploy for sharing follows)
+- [x] Seed demo tickets SHIP-1..SHIP-7 per DEMO-SCRIPT.md (14 Dec, run
+      49187757162; scores verified with the panel engine: SHIP-1 100 Ready,
+      SHIP-2 67 blocked by SHIP-6, SHIP-4 40 Not ready/low confidence)
+- [ ] Installation link via Forge sharing (developer console → Distribution
+      → Sharing, after production deploy) → fill `{{INSTALLATION_LINK}}`
 - [ ] Record + upload public YouTube demo <5:00 → fill `{{YOUTUBE_VIDEO_URL}}`
 - [ ] Devpost account + submit form before 23 Dec 2026 03:00 WIB

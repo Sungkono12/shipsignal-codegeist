@@ -22,7 +22,7 @@ resolver.define('getProjectSignal', async ({ context }) => {
   const projectKey = context.extension.project.key;
   // Include Done issues so the project page can show the Shipped band;
   // scoreProject already excludes them from the open-work average.
-  const jql = `project = ${projectKey} ORDER BY updated DESC`;
+  const jql = `project = ${projectKey} AND issuetype NOT IN subtaskIssueTypes() ORDER BY updated DESC`;
   const res = await api
     .asUser()
     .requestJira(route`/rest/api/3/search/jql?jql=${jql}&maxResults=50&fields=${FIELDS}`);
