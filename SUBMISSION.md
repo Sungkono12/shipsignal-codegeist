@@ -161,7 +161,7 @@ Atlassian Forge · Forge UI Kit · Jira REST API · JavaScript · Node.js
 - [x] Submission text finalised (this file), demo script + seed plan
       (DEMO-SCRIPT.md)
 - [x] Deploy + install to dev site (14 Dec 2026, GitHub Actions run
-      49187423766; production deploy for sharing follows)
+      49187423766; production deploy + install run 49187917371 also success)
 - [x] Seed demo tickets SHIP-1..SHIP-7 per DEMO-SCRIPT.md (14 Dec, run
       49187757162; scores verified with the panel engine: SHIP-1 100 Ready,
       SHIP-2 67 blocked by SHIP-6, SHIP-4 40 Not ready/low confidence)
