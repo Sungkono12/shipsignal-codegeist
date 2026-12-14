@@ -68,8 +68,17 @@ jobs:
       - name: Register app (hanya kalau manifest masih placeholder)
         run: |
           if grep -q "REPLACE-WITH-APP-ID" manifest.yml; then
-            forge register --non-interactive --accept-terms shipsignal || \
+            forge developer-spaces create --non-interactive --json "ShipSignal Dev" || true
+            forge developer-spaces list --non-interactive --json > /tmp/spaces.json || \
+              forge developer-spaces list --non-interactive > /tmp/spaces.json
+            cat /tmp/spaces.json
+            SPACE_ID=$(node -e "const fs=require('fs');const t=fs.readFileSync('/tmp/spaces.json','utf8');let id='';try{const j=JSON.parse(t);const a=Array.isArray(j)?j:(j.spaces||j.developerSpaces||j.data||[]);if(a[0])id=a[0].id||a[0].developerSpaceId||'';}catch(e){}if(!id){const m=t.match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i);if(m)id=m[0];}console.log(id);")
+            echo "Developer Space id: $SPACE_ID"
+            if [ -n "$SPACE_ID" ]; then
+              forge register --non-interactive --accept-terms --developer-space-id "$SPACE_ID" shipsignal
+            else
               forge register --non-interactive --accept-terms --personal shipsignal
+            fi
           else
             echo "App id sudah ada di manifest, register dilewati."
           fi
