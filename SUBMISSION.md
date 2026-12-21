@@ -19,9 +19,9 @@ Verified against the official listing (codegeist2026.devpost.com, checked
 
 - https://developer.atlassian.com/console/install/fffe644e-1dea-4714-be21-65416736d2b7?signature=AYABeDvzDWnDO3YcCbftbAbdKkAAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucB9BYzIuELsWr4ExzHpJ795AAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDOdIiq51OgATzugcMgIBEIA7rHrL00uwvo7%2Fe5PtK1LBWQmf%2BbuJQRUuUL6ZTO5kKJC7jOue%2BbHJRkCljOgLv079OFNauuwQ2E9fLGUAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgGFg6PdomkZW%2FKAA9MqLNUaAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMDQaP5AfkXmpylmfnAgEQgDtEWzvqdAaoV1AP695%2F%2Flf3O%2FyhzWOQ9C3AjvJNmEphel7a7Weop%2Byk%2FLxTlsAZ0tYQ%2BcRjTcaAm116DgAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAZvPsMzdmzZBzfxef6rKYOsAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAxvi5JeVjUa8XAt9J4CARCAOxdhN%2BdOzZVqNP2vkEkIuBOW9j39XgAmW4jK848WD6L8cIXLg2vFEdvZ4d%2FXH%2Bz0cWnfIcaitp1OmuhWAgAAAAAMAAAQAAAAAAAAAAAAAAAAAD5xsOhRzOls9dfdqET%2BDWj%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADItKm1yktd%2FWMYnSrZiZl28FEzuHYVmMXgrMRicxOvyzVC3Bwgt7f4PZR5DiUor3%2By7t3frrpZFfs88XdhTB76vMj0%3D&product=jira — Forge sharing/installation link for judges
   (after deploy + install; developer console → app → sharing)
-- `{{YOUTUBE_VIDEO_URL}}` — public YouTube demo, under 5:00 (script in
+- `https://youtu.be/YUeJjVCiI04` — public YouTube demo, under 5:00 (script in
   DEMO-SCRIPT.md)
-- `{{DEVPOST_PROJECT_URL}}` — after the Devpost project is created
+- `https://devpost.com/software/shipsignal-o7li9k` — after the Devpost project is created
 
 Everything else below is paste-ready.
 
@@ -135,7 +135,7 @@ Atlassian Forge · Forge UI Kit · Jira REST API · JavaScript · Node.js
 ## Try it out
 
 - Installation link for judges: https://developer.atlassian.com/console/install/fffe644e-1dea-4714-be21-65416736d2b7?signature=AYABeDvzDWnDO3YcCbftbAbdKkAAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucB9BYzIuELsWr4ExzHpJ795AAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDOdIiq51OgATzugcMgIBEIA7rHrL00uwvo7%2Fe5PtK1LBWQmf%2BbuJQRUuUL6ZTO5kKJC7jOue%2BbHJRkCljOgLv079OFNauuwQ2E9fLGUAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgGFg6PdomkZW%2FKAA9MqLNUaAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMDQaP5AfkXmpylmfnAgEQgDtEWzvqdAaoV1AP695%2F%2Flf3O%2FyhzWOQ9C3AjvJNmEphel7a7Weop%2Byk%2FLxTlsAZ0tYQ%2BcRjTcaAm116DgAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAZvPsMzdmzZBzfxef6rKYOsAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAxvi5JeVjUa8XAt9J4CARCAOxdhN%2BdOzZVqNP2vkEkIuBOW9j39XgAmW4jK848WD6L8cIXLg2vFEdvZ4d%2FXH%2Bz0cWnfIcaitp1OmuhWAgAAAAAMAAAQAAAAAAAAAAAAAAAAAD5xsOhRzOls9dfdqET%2BDWj%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADItKm1yktd%2FWMYnSrZiZl28FEzuHYVmMXgrMRicxOvyzVC3Bwgt7f4PZR5DiUor3%2By7t3frrpZFfs88XdhTB76vMj0%3D&product=jira
-- Demo video (public, under 5 minutes): {{YOUTUBE_VIDEO_URL}}
+- Demo video (public, under 5 minutes): https://youtu.be/YUeJjVCiI04
 - Source: https://github.com/Sungkono12/shipsignal-codegeist
 - Dev site used in the demo: https://shipsignal-codegeist.atlassian.net
 
@@ -167,5 +167,5 @@ Atlassian Forge · Forge UI Kit · Jira REST API · JavaScript · Node.js
       SHIP-2 67 blocked by SHIP-6, SHIP-4 40 Not ready/low confidence)
 - [ ] Installation link via Forge sharing (developer console → Distribution
       → Sharing, after production deploy) → installation link filled 2026-12-14
-- [ ] Record + upload public YouTube demo <5:00 → fill `{{YOUTUBE_VIDEO_URL}}`
-- [ ] Devpost account + submit form before 23 Dec 2026 03:00 WIB
+- [x] Record + upload public YouTube demo <5:00 (1:41, 21 Dec 2026): https://youtu.be/YUeJjVCiI04
+- [x] Devpost submitted 21 Dec 2026 (SUBMITTED 5/5): https://devpost.com/software/shipsignal-o7li9k
